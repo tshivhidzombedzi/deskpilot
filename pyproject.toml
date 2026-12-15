@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deskpilot"
+version = "0.1.0"
+description = "Open-source, supervised computer-control agent: it sees your screen, clicks and types while you watch, and you can redirect or stop it at any time."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["anthropic>=2.21", "pillow>=10"]
+
+[project.optional-dependencies]
+desktop = ["pyautogui>=0.9.54", "mss>=9"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+deskpilot = "deskpilot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["deskpilot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
